@@ -1,0 +1,39 @@
+# GATEWAY Interno (privado)
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: ingress-gateway-internal
+  namespace: gatewayapi
+  labels:
+    gateway: ingress-gateway-internal
+  annotations:
+    networking.istio.io/internal: "true"
+    service.beta.kubernetes.io/azure-load-balancer-internal: "true"
+    # IP del Balanceador interno
+    service.beta.kubernetes.io/azure-load-balancer-ipv4: "10.91.2.10" 
+    # Subnet donde desplegar el balanceador interno
+    service.beta.kubernetes.io/azure-load-balancer-internal-subnet: "snet-vnet-aks-pro-spc-aksilb-overlay"  
+spec:
+  gatewayClassName: istio
+  listeners:
+  - name: http
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            gateway: http-ingress
+  - name: https-wildcard-midominio-overlay # Nombre del listener, puede ser cualquiera pero es recomendable que sea descriptivo. Se usará para referenciar el listener en las rutas.
+    hostname: "*.midominio.es" # Hostname para el certificado wildcard. 
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - name: <wildcard-midominio> #Referencia al Secret Name creado en certificate-sec
+    allowedRoutes:
+      namespaces:
+        from: All
+        

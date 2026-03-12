@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ubuntudemo003
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ubuntu-demo-003
+  namespace: ubuntudemo003
+  labels:
+    app: ubuntu-demo
+    ubuntudemo: "true"
+spec:
+  containers:
+    - name: ubuntu-tool
+      image: aksdemolabprospc.azurecr.io/ubuntu-aks-demo:x86-0.2
+      imagePullPolicy: IfNotPresent
+      resources:
+        limits:
+          cpu: "500m"
+          memory: "1024Mi"
+        requests:
+          cpu: "100m"
+          memory: "512Mi"

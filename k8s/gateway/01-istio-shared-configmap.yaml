@@ -1,0 +1,12 @@
+# Este ConfigMap se utiliza para configurar el formato de los logs de acceso en Istio. Se define un formato personalizado que incluye información como la hora de la solicitud, el método HTTP, el camino original, el código de respuesta, el host, la dirección IP del cliente, los bytes recibidos y enviados, y la duración de la solicitud. Esta configuración se aplica a través del campo `mesh` en el ConfigMap, lo que permite que todos los proxies Envoy en la malla de servicios utilicen este formato para los logs de acceso.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: istio-shared-configmap-asm-1-27
+  namespace: aks-istio-system
+data:
+  mesh: |-
+    accessLogFile: /dev/stdout
+    accessLogEncoding: TEXT
+    accessLogFormat: |
+      [%START_TIME%] "%REQ(:METHOD)% %REQ(X-ENVOY-ORIGINAL-PATH?:PATH)% %PROTOCOL%" %RESPONSE_CODE% "%REQ(HOST)%" "%REQ(X-FORWARDED-FOR)%" %BYTES_RECEIVED% %BYTES_SENT% %DURATION%

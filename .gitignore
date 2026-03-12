@@ -1,0 +1,5 @@
+*.bkp
+terraform/.terraform/*
+terraform/scripts/initial_configuration.ps1
+doc/Diagramas AKS.drawio
+doc/.DS_Store

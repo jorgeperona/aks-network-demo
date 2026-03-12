@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-only-same-ubuntudemo003
+  namespace: ubuntudemo003
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+  - from:
+      - podSelector: {}
+    # Permite tráfico de pods del mismo namespace
+  - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ubuntudemo001
+    # Permite tráfico desde pods en el namespace ubuntudemo001
+  egress:
+  - to:
+      - podSelector: {}
+    # Permite tráfico hacia pods del mismo namespace
+  - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ubuntudemo001
+    # Permite tráfico hacia pods en el namespace ubuntudemo001
